@@ -827,59 +827,6 @@ export const AppIcon: React.FC<AppIconProps> = ({ id, className = '', size = 32 
           </svg>
         );
 
-      case 'racing':
-        return (
-          <svg viewBox="0 0 100 100" className="w-full h-full drop-shadow-sm">
-            <defs>
-              <linearGradient id="racingBgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-                <stop offset="0%" stopColor="#18181b" />
-                <stop offset="100%" stopColor="#3f1d28" />
-              </linearGradient>
-              <linearGradient id="racingCarGrad" x1="0%" y1="0%" x2="0%" y2="100%">
-                <stop offset="0%" stopColor="#ff3b30" />
-                <stop offset="55%" stopColor="#dc2626" />
-                <stop offset="100%" stopColor="#991b1b" />
-              </linearGradient>
-              <linearGradient id="racingTrackGrad" x1="0%" y1="0%" x2="0%" y2="100%">
-                <stop offset="0%" stopColor="#3f3f46" />
-                <stop offset="100%" stopColor="#18181b" />
-              </linearGradient>
-            </defs>
-            {/* Rounded Dark Carbon Backdrop */}
-            <rect x="10" y="10" width="80" height="80" rx="20" fill="url(#racingBgGrad)" stroke="#ef4444" strokeWidth="1.5" strokeOpacity="0.45" />
-            {/* Perspective Asphalt Track & Curbs */}
-            <path d="M 32 14 L 68 14 L 84 86 L 16 86 Z" fill="url(#racingTrackGrad)" opacity="0.85" />
-            <path d="M 50 18 L 50 28 M 50 36 L 50 48 M 50 58 L 50 72" stroke="#fde047" strokeWidth="3" strokeLinecap="round" opacity="0.65" />
-            {/* Checkered Corner Ribbon Accent */}
-            <g opacity="0.9">
-              <rect x="16" y="16" width="6" height="6" fill="#ffffff" rx="1" />
-              <rect x="22" y="16" width="6" height="6" fill="#18181b" rx="1" />
-              <rect x="16" y="22" width="6" height="6" fill="#18181b" rx="1" />
-              <rect x="22" y="22" width="6" height="6" fill="#ffffff" rx="1" />
-            </g>
-            {/* Top-Down Formula / GT Race Car */}
-            {/* Wheels */}
-            <rect x="27" y="34" width="9" height="14" rx="3" fill="#09090b" stroke="#52525b" strokeWidth="1" />
-            <rect x="64" y="34" width="9" height="14" rx="3" fill="#09090b" stroke="#52525b" strokeWidth="1" />
-            <rect x="25" y="58" width="10" height="16" rx="3" fill="#09090b" stroke="#52525b" strokeWidth="1" />
-            <rect x="65" y="58" width="10" height="16" rx="3" fill="#09090b" stroke="#52525b" strokeWidth="1" />
-            {/* Front Wing */}
-            <path d="M 28 32 Q 50 24 72 32 L 70 37 Q 50 32 30 37 Z" fill="#ef4444" stroke="#fca5a5" strokeWidth="0.8" />
-            {/* Chassis Body */}
-            <path d="M 43 26 Q 50 21 57 26 L 63 50 L 65 72 Q 50 76 35 72 L 37 50 Z" fill="url(#racingCarGrad)" />
-            {/* Center White Racing Stripe */}
-            <path d="M 47.5 24 L 52.5 24 L 53.5 73 L 46.5 73 Z" fill="#ffffff" opacity="0.92" />
-            {/* Cockpit Canopy */}
-            <ellipse cx="50" cy="52" rx="6.5" ry="10" fill="#0f172a" stroke="#38bdf8" strokeWidth="1.2" />
-            <ellipse cx="50" cy="49" rx="3.5" ry="4" fill="#38bdf8" opacity="0.5" />
-            {/* Rear Spoiler */}
-            <rect x="30" y="73" width="40" height="7" rx="2.5" fill="#7f1d1d" stroke="#fca5a5" strokeWidth="0.9" />
-            {/* Twin Headlight Glows */}
-            <circle cx="38" cy="31" r="2.2" fill="#fef08a" />
-            <circle cx="62" cy="31" r="2.2" fill="#fef08a" />
-          </svg>
-        );
-
       case 'fpsgame':
         return (
           <svg viewBox="0 0 100 100" className="w-full h-full drop-shadow-sm">

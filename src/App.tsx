@@ -43,7 +43,6 @@ import { NoobStoreApp } from './components/apps/NoobStoreApp';
 import { SproutApp } from './components/apps/SproutApp';
 import { VSCodeApp } from './components/apps/VSCodeApp';
 import { AboadApp } from './components/apps/AboadApp';
-import { RacingGameApp } from './components/apps/RacingGameApp';
 import { FpsGameApp } from './components/apps/FpsGameApp';
 import { FloppyBirdApp } from './components/apps/FloppyBirdApp';
 import { GeoGuessrApp } from './components/apps/GeoGuessrApp';
@@ -76,14 +75,13 @@ const getLocalizedAppTitle = (appId: AppID | string, language: 'ja' | 'en' = 'ja
     case 'blokus': return isJa ? 'ブロックス' : 'Blokus';
     case 'wetalks': return isJa ? 'WeTalks チャット' : 'WeTalks Chat';
     case 'nmap': return isJa ? 'Nmap 演習ターミナル' : 'Nmap Practice Terminal';
-    case 'flightsim': return isJa ? '3D フライトシミュレーター' : '3D Flight Simulator';
+    case 'flightsim': return isJa ? 'フライトシミュレーター (Skyfront Zero)' : 'Flight Simulator (Skyfront Zero)';
     case 'chameleon': return isJa ? 'カメレオン かくれんぼ' : 'Chameleon Hide-and-Seek';
     case 'noobstore': return isJa ? 'Abord Store' : 'Abord Store';
     case 'tetris': return isJa ? 'ネオ テトリス' : 'Neo Tetris';
     case 'sprout': return isJa ? 'Sprout Studio (開発環境)' : 'Sprout Studio (IDE)';
     case 'vscode': return 'VS Code';
     case 'aboad': return 'Aboad';
-    case 'racing': return isJa ? 'レーシングカーゲーム' : 'Racing Car Game';
     case 'fpsgame': return isJa ? 'FPS ゲーム' : 'FPS Game';
     case 'floppybird': return 'Floppy Bird';
     case 'geoguessr': return 'GeoGuessr';
@@ -428,7 +426,7 @@ export default function App() {
       },
       {
         id: 'flightsim',
-        title: '3D Flight Simulator',
+        title: 'Flight Simulator (Skyfront Zero)',
         icon: 'flightsim',
         isOpen: false,
         isMinimized: false,
@@ -539,25 +537,6 @@ export default function App() {
         zIndex: 10,
         minWidth: 640,
         minHeight: 460,
-      },
-      {
-        id: 'racing',
-        title: 'Racing Car Game',
-        icon: 'racing',
-        isOpen: false,
-        isMinimized: false,
-        isMaximized: false,
-        x: 90,
-        y: 45,
-        width: 960,
-        height: 620,
-        prevX: 0,
-        prevY: 0,
-        prevWidth: 0,
-        prevHeight: 0,
-        zIndex: 10,
-        minWidth: 520,
-        minHeight: 400,
       },
       {
         id: 'fpsgame',
@@ -749,7 +728,7 @@ export default function App() {
     try {
       const saved = localStorage.getItem('webos_pinned_apps');
       if (saved) {
-        const parsed = JSON.parse(saved) as AppID[];
+        const parsed = (JSON.parse(saved) as string[]).filter((id) => id !== 'racing') as AppID[];
         if (Array.isArray(parsed) && parsed.length > 0) {
           if (localStorage.getItem('webos_seeded_wsl_pin_v1') !== '1') {
             localStorage.setItem('webos_seeded_wsl_pin_v1', '1');
@@ -759,6 +738,7 @@ export default function App() {
               return next;
             }
           }
+          localStorage.setItem('webos_pinned_apps', JSON.stringify(parsed));
           return parsed;
         }
       }
@@ -846,15 +826,25 @@ export default function App() {
           if (sysSaved) installedSysApps = JSON.parse(sysSaved);
         } catch (e) {}
 
-        // One-time seed so the newly requested Racing Car Game app is immediately available on Desktop, Start Menu & Store
-        const isRacingSeeded = localStorage.getItem('webos_seeded_racing_v1') === '1';
-        if (!isRacingSeeded) {
-          if (!installedSysApps.includes('racing')) {
-            installedSysApps = [...installedSysApps, 'racing'];
+        // Clean up removed Racing Car Game app from existing browser caches
+        try {
+          localStorage.removeItem('webos_seeded_racing_v1');
+        } catch (e) {}
+        if (installedSysApps.includes('racing')) {
+          installedSysApps = installedSysApps.filter((id) => id !== 'racing');
+          localStorage.setItem('webos_installed_system_apps', JSON.stringify(installedSysApps));
+          window.dispatchEvent(new Event('webos_installed_apps_changed'));
+        }
+
+        // One-time seed so the Flight Simulator (Skyfront Zero) app is immediately available on Desktop, Start Menu & Store
+        const isFlightSimSeeded = localStorage.getItem('webos_seeded_flightsim_v1') === '1';
+        if (!isFlightSimSeeded) {
+          if (!installedSysApps.includes('flightsim')) {
+            installedSysApps = [...installedSysApps, 'flightsim'];
             localStorage.setItem('webos_installed_system_apps', JSON.stringify(installedSysApps));
             window.dispatchEvent(new Event('webos_installed_apps_changed'));
           }
-          localStorage.setItem('webos_seeded_racing_v1', '1');
+          localStorage.setItem('webos_seeded_flightsim_v1', '1');
         }
 
         // One-time seed so GeoGuessr is immediately available on Desktop, Start Menu & Store
@@ -922,6 +912,7 @@ export default function App() {
           parsed = parsed.filter((item) => {
             const appId = item.appId || item.id;
             if (appId === 'battleroyale' || item.id === 'battleroyale' || item.icon === 'battleroyale') return false;
+            if (appId === 'racing' || item.id === 'racing' || item.icon === 'racing') return false;
             if (HIDDEN_APP_IDS.has(appId) && !installedSysApps.includes(appId)) return false;
             if (item.id === 'welcome-shortcut' || item.fileName === 'welcome.txt') return false;
             return true;
@@ -936,7 +927,7 @@ export default function App() {
           const hasSettings = parsed.some((item) => item.id === 'settings');
           const hasFiles = parsed.some((item) => item.id === 'files');
           const hasStore = parsed.some((item) => item.id === 'noobstore' || item.appId === 'noobstore');
-          const hasRacing = parsed.some((item) => item.id === 'racing' || item.appId === 'racing');
+          const hasFlightSim = parsed.some((item) => item.id === 'flightsim' || item.appId === 'flightsim');
           const hasGeo = parsed.some((item) => item.id === 'geoguessr' || item.appId === 'geoguessr');
           const hasVSCode = parsed.some((item) => item.id === 'vscode' || item.appId === 'vscode');
           const hasWsl = parsed.some((item) => item.id === 'wsl' || item.appId === 'wsl');
@@ -958,9 +949,9 @@ export default function App() {
             parsed.push({ id: 'noobstore', appId: 'noobstore', title: 'Aboard Store', icon: 'noobstore', type: 'app', x: 24, y: 324 });
             changed = true;
           }
-          if (!isRacingSeeded && !hasRacing) {
-            const racingSpot = findAvailableGridSpot(parsed);
-            parsed.push({ id: 'racing', appId: 'racing', title: 'レーシングカーゲーム (LibreCorsa)', icon: 'racing', type: 'app', x: racingSpot.x, y: racingSpot.y });
+          if (!isFlightSimSeeded && !hasFlightSim) {
+            const flightSimSpot = findAvailableGridSpot(parsed);
+            parsed.push({ id: 'flightsim', appId: 'flightsim', title: 'フライトシミュレーター (Skyfront Zero)', icon: 'flightsim', type: 'app', x: flightSimSpot.x, y: flightSimSpot.y });
             changed = true;
           }
           if (!isGeoSeeded && !hasGeo) {
@@ -991,7 +982,14 @@ export default function App() {
               const parsedCustom = JSON.parse(customRaw) as Array<{ id: string; url?: string; iconChar?: string; iconId?: string }>;
               let customMigrated = false;
               const filteredCustom = parsedCustom.filter((c) => {
-                if (c.id === 'battleroyale' || c.id === 'curated-battleroyale' || (c.url && c.url.includes('wildfire-ops.internal'))) {
+                if (
+                  c.id === 'battleroyale' ||
+                  c.id === 'curated-battleroyale' ||
+                  (c.url && c.url.includes('wildfire-ops.internal')) ||
+                  c.id === 'racing' ||
+                  c.id === 'curated-racing' ||
+                  (c.url && c.url.includes('librecorsa.org'))
+                ) {
                   customMigrated = true;
                   return false;
                 }
@@ -1042,8 +1040,8 @@ export default function App() {
           setDesktopItems(parsed);
         } else {
           const defaults = getDefaultDesktopItems();
-          const racingSpot = findAvailableGridSpot(defaults);
-          defaults.push({ id: 'racing', appId: 'racing', title: 'レーシングカーゲーム (LibreCorsa)', icon: 'racing', type: 'app', x: racingSpot.x, y: racingSpot.y });
+          const flightSimSpot = findAvailableGridSpot(defaults);
+          defaults.push({ id: 'flightsim', appId: 'flightsim', title: 'フライトシミュレーター (Skyfront Zero)', icon: 'flightsim', type: 'app', x: flightSimSpot.x, y: flightSimSpot.y });
           const geoSpot = findAvailableGridSpot(defaults);
           defaults.push({ id: 'geoguessr', appId: 'geoguessr', title: 'GeoGuessr', icon: 'geoguessr', type: 'app', x: geoSpot.x, y: geoSpot.y });
           const vscodeSpot = findAvailableGridSpot(defaults);
@@ -3440,7 +3438,11 @@ export default function App() {
                   <NmapApp onClose={() => handleCloseWindow('nmap')} />
                 )}
                 {win.id === 'flightsim' && (
-                  <FlightSimulatorApp onClose={() => handleCloseWindow('flightsim')} />
+                  <FlightSimulatorApp
+                    windowId={win.id}
+                    isWindowActive={activeWindowId === win.id && !win.isMinimized}
+                    onClose={() => handleCloseWindow('flightsim')}
+                  />
                 )}
                 {win.id === 'chameleon' && (
                   <ChameleonGameApp />
@@ -3482,12 +3484,6 @@ export default function App() {
                   />
                 )}
                 {win.id === 'aboad' && <AboadApp />}
-                {win.id === 'racing' && (
-                  <RacingGameApp
-                    windowId={win.id}
-                    isWindowActive={activeWindowId === win.id && !win.isMinimized}
-                  />
-                )}
                 {win.id === 'fpsgame' && (
                   <FpsGameApp
                     windowId={win.id}

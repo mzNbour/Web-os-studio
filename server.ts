@@ -3913,7 +3913,7 @@ async function startServer() {
     app.use('/web-os-ver2027.04', express.static(distPath));
     app.use('/noon-os', express.static(distPath));
     app.use(express.static(distPath));
-    app.get('*all', (req, res) => {
+    app.get('*', (req, res) => {
       res.sendFile(path.join(distPath, 'index.html'));
     });
   }

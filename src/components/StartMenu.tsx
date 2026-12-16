@@ -54,7 +54,7 @@ const DEFAULT_TILE_ORDER = [
   'word',
   'minecraft',
   'fpsgame',
-  'racing',
+  'flightsim',
   'geoguessr',
 ];
 
@@ -101,7 +101,10 @@ export const StartMenu: React.FC<StartMenuProps> = ({
     try {
       const saved = localStorage.getItem('abord_start_tile_order_v2');
       const parsed = saved ? JSON.parse(saved) : null;
-      return Array.isArray(parsed) && parsed.length > 0 ? parsed : DEFAULT_TILE_ORDER;
+      if (Array.isArray(parsed) && parsed.length > 0) {
+        return parsed.filter((id: string) => id !== 'racing');
+      }
+      return DEFAULT_TILE_ORDER;
     } catch {
       return DEFAULT_TILE_ORDER;
     }

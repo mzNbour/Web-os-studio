@@ -51,15 +51,15 @@ interface CuratedCustomApp {
 
 const CURATED_CUSTOM_APPS: CuratedCustomApp[] = [
   {
-    id: 'curated-racing',
-    title: 'レーシングカーゲーム (LibreCorsa)',
-    url: 'https://librecorsa.org/',
-    desc: 'ブラウザで本格レースを楽しめるオープンソース・レーシングカーゲーム。',
-    iconChar: '🏎️',
+    id: 'curated-flightsim',
+    title: 'フライトシミュレーター (Skyfront Zero)',
+    url: 'https://www.darmabeko.com/games/skyfront-zero/index.html',
+    desc: 'ブラウザで本格3Dフライトを楽しめるフライトシミュレーター。',
+    iconChar: '✈️',
     category: 'Game',
-    developer: 'LibreCorsa',
-    appIconId: 'racing',
-    systemAppId: 'racing',
+    developer: 'Darmabeko',
+    appIconId: 'flightsim',
+    systemAppId: 'flightsim',
   },
   {
     id: 'curated-fpsgame',
@@ -609,7 +609,7 @@ export const NoobStoreApp: React.FC = () => {
   };
 
   // Filter apps based on search and tab
-  const featuredAppsList = SYSTEM_STORE_APPS.filter(a => ['fpsgame', 'racing', 'floppybird', 'minecraft', 'word', 'tetris'].includes(a.id));
+  const featuredAppsList = SYSTEM_STORE_APPS.filter(a => ['fpsgame', 'flightsim', 'floppybird', 'minecraft', 'word', 'tetris'].includes(a.id));
 
   const curatedGamesCount = CURATED_CUSTOM_APPS.filter(item => item.category === 'Game').length;
   const visibleCuratedApps = CURATED_CUSTOM_APPS.filter(item => {

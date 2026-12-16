@@ -518,8 +518,8 @@ export const SettingsApp: React.FC<SettingsAppProps> = ({
                     </p>
                     <p className="text-[11px] opacity-70 mt-1 leading-relaxed">
                       {isJa
-                        ? 'Cキーを押すと、保存した画像が全画面表示されます。画像が設定されていない場合は、多機能な関数グラフ電卓（数式入力＆リアルタイムグラフ）が自動的に全画面表示されます。もう一度Cキーを押すと元の画面に戻ります。'
-                        : 'Pressing the C key will instantly display the saved image in fullscreen. If no image is set, an interactive function graphing calculator will be displayed. Press C again to return.'}
+                        ? 'Cキーを押すと、保存した画像が全画面表示されます。画像が設定されていない場合は、全画面の電卓アプリが自動的に起動します。もう一度Cキーを押すと元の画面に戻ります。'
+                        : 'Pressing the C key will instantly display the saved image in fullscreen. If no image is set, a fullscreen calculator app will be displayed. Press C again to return.'}
                     </p>
                   </div>
 
@@ -553,9 +553,9 @@ export const SettingsApp: React.FC<SettingsAppProps> = ({
                           referrerPolicy="no-referrer"
                         />
                       ) : (
-                        <div className="flex flex-col items-center justify-center text-blue-400 gap-1">
-                          <Activity className="w-5 h-5 animate-pulse" />
-                          <span className="text-[9px] font-mono font-bold">グラフ電卓</span>
+                        <div className="flex flex-col items-center justify-center text-amber-400 gap-1">
+                          <Activity className="w-5 h-5" />
+                          <span className="text-[9px] font-mono font-bold">電卓</span>
                         </div>
                       )}
                     </div>
@@ -568,8 +568,8 @@ export const SettingsApp: React.FC<SettingsAppProps> = ({
                               ? 'カスタム画像が設定中'
                               : 'Custom Image Active'
                             : isJa
-                            ? '関数グラフ電卓モード (画像未設定)'
-                            : 'Interactive Graph Calculator Mode'}
+                            ? '全画面電卓モード (画像未設定)'
+                            : 'Fullscreen Calculator Mode'}
                         </span>
                         <span
                           className={`text-[10px] font-bold px-2 py-0.5 rounded-full ${
@@ -587,8 +587,8 @@ export const SettingsApp: React.FC<SettingsAppProps> = ({
                             ? 'Cキーでこの画像が全画面いっぱいに表示されます。'
                             : 'This image will be displayed in full screen when C is pressed.'
                           : isJa
-                          ? '画像を設定しない場合、左側に計算式・右側にグラフの電卓が起動します。'
-                          : 'Without an image, a math equation and interactive graph app will launch.'}
+                          ? '画像を設定しない場合、Cキーで全画面の電卓アプリが起動します。'
+                          : 'Without an image, a fullscreen calculator app will launch.'}
                       </p>
                     </div>
                   </div>
@@ -597,7 +597,7 @@ export const SettingsApp: React.FC<SettingsAppProps> = ({
                     <button
                       onClick={() => handleUpdate({ fullscreenImage: undefined })}
                       className="px-3 py-1.5 text-xs text-red-400 hover:text-red-300 hover:bg-red-500/10 rounded-lg border border-red-500/30 flex items-center gap-1.5 font-semibold transition-colors shrink-0"
-                      title={isJa ? '画像を解除してグラフ電卓に戻す' : 'Clear image and switch to graph app'}
+                      title={isJa ? '画像を解除して電卓に戻す' : 'Clear image and switch to calculator'}
                       id="settings-btn-clear-fullscreen-image"
                     >
                       <Trash2 className="w-3.5 h-3.5" />

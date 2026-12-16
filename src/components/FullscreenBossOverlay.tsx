@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
-import { GraphingCalculatorApp } from './GraphingCalculatorApp';
-import { X, ExternalLink, Image as ImageIcon } from 'lucide-react';
+import { FullscreenCalculatorApp } from './FullscreenCalculatorApp';
+import { X } from 'lucide-react';
 
 interface FullscreenBossOverlayProps {
   isOpen: boolean;
@@ -40,7 +40,7 @@ export const FullscreenBossOverlay: React.FC<FullscreenBossOverlayProps> = ({
         if (activeEl) {
           const tagName = activeEl.tagName.toLowerCase();
           const isContentEditable = activeEl.getAttribute('contenteditable') === 'true';
-          // If typing inside an input/textarea in the graph calculator, don't close so they can type formulas/variables
+          // If typing inside an input/textarea in graphing mode, don't close so they can type formulas/variables
           if (
             tagName === 'input' ||
             tagName === 'textarea' ||
@@ -72,7 +72,6 @@ export const FullscreenBossOverlay: React.FC<FullscreenBossOverlayProps> = ({
         className="fixed inset-0 z-[99999999] bg-black flex items-center justify-center select-none overflow-hidden cursor-default"
         id="fullscreen-boss-image-overlay"
         onClick={() => {
-          // Clicking anywhere on image overlay can also close or toggle hint
           setShowExitHint((prev) => !prev);
         }}
       >
@@ -108,10 +107,10 @@ export const FullscreenBossOverlay: React.FC<FullscreenBossOverlayProps> = ({
     );
   }
 
-  // Case 2: No image is uploaded -> Show Fullscreen Interactive Graphing Calculator App
+  // Case 2: No image is uploaded -> Show Fullscreen iPadOS-style Calculator App
   return (
-    <div className="fixed inset-0 z-[99999999] bg-zinc-950 overflow-hidden" id="fullscreen-boss-graph-overlay">
-      <GraphingCalculatorApp isOverlay={true} onClose={onClose} />
+    <div className="fixed inset-0 z-[99999999] bg-black overflow-hidden" id="fullscreen-boss-graph-overlay">
+      <FullscreenCalculatorApp onClose={onClose} language={language} />
     </div>
   );
 };

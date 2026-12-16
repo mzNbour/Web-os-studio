@@ -2,7 +2,7 @@ import React from 'react';
 import { normalizeCustomWebUrl } from '../utils/customWebUrl';
 
 export const CURATED_URL_TO_ICON_ID: Record<string, string> = {
-  'https://librecorsa.org/': 'racing',
+  'https://www.darmabeko.com/games/skyfront-zero/index.html': 'flightsim',
   'https://mznbour.github.io/Play_studio/': 'fpsgame',
   'https://nebez.github.io/floppybird/': 'floppybird',
   'https://raw.githack.com/nebez/floppybird/master/index.html': 'floppybird',

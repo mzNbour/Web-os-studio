@@ -24,7 +24,6 @@ export type AppID =
   | 'sprout'
   | 'vscode'
   | 'aboad'
-  | 'racing'
   | 'fpsgame'
   | 'floppybird'
   | 'geoguessr'
